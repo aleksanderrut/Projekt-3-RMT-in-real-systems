@@ -194,12 +194,12 @@ function main()
     # PARAMETRY
     L_values = [14]
     J = 1.0
-    J2_values = [0.0, 1.0]
+    J2_values = [0.5]
     Delta = 0.75
-    g_values = [0.0, 1.0]
+    g_values = [0.5]
     PBC = true
     mag = :all # ja w moimi kodzie podaje magnetyzacje, a nie m
-    #mag = -1
+    #mag = 0
 
     # Macierz na średnie wartości gap ratio
     liczba_wynikow = length(L_values) * length(g_values) * length(J2_values)

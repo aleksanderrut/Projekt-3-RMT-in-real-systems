@@ -9,14 +9,12 @@ FOLDER = FOLDER_WYKRESY.parent / "data"
 
 # PARAMETRY POSZCZEGÓLNYCH HISTOGRAMÓW
 HISTOGRAMY = [
-    {"L": 12, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
-     "mag": "all", "PBC": True, "bin": 0.02},
-
-    {"L": 12, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
-     "mag": 2, "PBC": True, "bin": 0.02},
-
-    {"L": 12, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
-     "mag": 2, "PBC": False, "bin": 0.02},
+    {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
+     "mag": "all", "PBC": True, "bin": 0.01},
+    {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
+     "mag": "-1", "PBC": True, "bin": 0.01},
+         {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
+     "mag": "-1", "PBC": False, "bin": 0.01},
 ]
 
 # Wygląd histogramów
