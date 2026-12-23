@@ -12,11 +12,14 @@ OS_X = "J2"
 # PARAMETRY POSZCZEGÓLNYCH KRZYWYCH
 # Dla każdej krzywej L i g są ustalone, a J2 zmienia się.
 KRZYWE = [
-    {"L": 12, "J": 1.0, "Delta": 0.75, "g": 1.0,
-     "mag": 2, "PBC": False},
+    {"L": 12, "J": 1.0, "Delta": 0.75, "g": 0.0,
+     "mag": -1, "PBC": False},
 
-    {"L": 12, "J": 1.0, "Delta": 0.75, "g": 1.0,
-     "mag": 2, "PBC": True},
+    {"L": 14, "J": 1.0, "Delta": 0.75, "g": 0.0,
+     "mag": -1, "PBC": False},
+
+    {"L": 16, "J": 1.0, "Delta": 0.75, "g": 0.0,
+     "mag": -1, "PBC": False},
 ]
 
 # Wygląd wykresu
