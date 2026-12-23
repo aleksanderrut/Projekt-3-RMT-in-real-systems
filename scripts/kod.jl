@@ -192,14 +192,14 @@ end
 ####################################################################################################################
 function main()
     # PARAMETRY
-    L_values = [12, 14, 16]
+    L_values = [14]
     J = 1.0
-    J2_values = [0.0]
+    J2_values = [0.0, 1.0]
     Delta = 0.75
-    g_values = [0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3, 1.35, 1.4, 1.45, 1.5]
-    PBC = false
-    #mag = :all # ja w moimi kodzie podaje magnetyzacje, a nie m
-    mag = -1
+    g_values = [0.0, 1.0]
+    PBC = true
+    mag = :all # ja w moimi kodzie podaje magnetyzacje, a nie m
+    #mag = -1
 
     # Macierz na średnie wartości gap ratio
     liczba_wynikow = length(L_values) * length(g_values) * length(J2_values)
@@ -225,8 +225,8 @@ function main()
                 # save_data(H, filename_H)
 
                 energie = eigvals(Symmetric(H))
-                # filename = "widmo_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)"
-                # save_data(energie, filename)
+                filename = "widmo_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)"
+                save_data(energie, filename)
 
                 # gap ratio
                 # energie_srodek = wybierz_widmo(energie, 0.85)
@@ -237,14 +237,14 @@ function main()
                 r_mean = mean(r)
 
                 # histogram
-                # bin = 0.02
-                # histogram_r = gen_histogram(r, bin)
+                bin = 0.01
+                histogram_r = gen_histogram(r, bin)
 
-                # # filename = "gap_ratio_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)"
-                # # save_data(r, filename)
+                # filename = "gap_ratio_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)"
+                # save_data(r, filename)
 
-                # filename = "histogram_r_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)_bin$(bin)"
-                # save_data(histogram_r, filename)
+                filename = "histogram_r_L$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)_bin$(bin)"
+                save_data(histogram_r, filename)
 
                 # Zapis średniego gap ratio do macierzy
                 wyniki_r_mean[i, 1] = g
