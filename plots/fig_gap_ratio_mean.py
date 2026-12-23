@@ -28,8 +28,8 @@ ROZMIAR_PUNKTOW = 6
 GRUBOSC_LINII = 1.5
 
 # Zakresy osi (None oznacza zakres automatyczny)
-X_LIM = None
-Y_LIM = (0, 0.65)
+X_LIM = (0.0, 1.5)
+Y_LIM = (0.3, 0.7)
 
 # Poziomy odniesienia
 POKAZ_GOE = True
