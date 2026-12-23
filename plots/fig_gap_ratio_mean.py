@@ -1,0 +1,184 @@
+from pathlib import Path
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Foldery
+FOLDER_WYKRESY = Path(__file__).resolve().parent
+FOLDER = FOLDER_WYKRESY.parent / "data"
+
+# Zmienna na osi X
+OS_X = "J2"
+
+# PARAMETRY POSZCZEGÓLNYCH KRZYWYCH
+# Dla każdej krzywej L i g są ustalone, a J2 zmienia się.
+KRZYWE = [
+    {"L": 12, "J": 1.0, "Delta": 0.75, "g": 1.0,
+     "mag": 2, "PBC": False},
+
+    {"L": 12, "J": 1.0, "Delta": 0.75, "g": 1.0,
+     "mag": 2, "PBC": True},
+]
+
+# Wygląd wykresu
+FIGSIZE = (10, 6)
+ROZMIAR_PUNKTOW = 6
+GRUBOSC_LINII = 1.5
+
+# Zakresy osi (None oznacza zakres automatyczny)
+X_LIM = None
+Y_LIM = (0, 0.65)
+
+# Poziomy odniesienia
+POKAZ_GOE = True
+POKAZ_POISSON = True
+R_GOE = 0.5307
+R_POISSON = 2 * np.log(2) - 1
+
+
+def main():
+    fig, ax = plt.subplots(figsize=FIGSIZE)
+    kolory = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+
+    # Kolejność kolumn w pliku Julii: g, J2, L, r_mean
+    kolumny = {"g": 0, "J2": 1, "L": 2}
+
+    if OS_X not in kolumny:
+        raise ValueError('OS_X musi mieć wartość "g", "J2" lub "L"')
+
+    dane = []
+
+    for p in KRZYWE:
+        J = p["J"]
+        Delta = p["Delta"]
+        mag = p["mag"]
+        PBC = str(p["PBC"]).lower()
+
+        filename = (
+            f"gap_ratio_mean_J{J}_Delta{Delta}_mag{mag}_PBC{PBC}.data"
+        )
+        filepath = FOLDER / filename
+
+        # Obsługa starszych nazw plików
+        if not filepath.exists():
+            starszy_plik = FOLDER / f"{Path(filename).stem}_fraction1.0.data"
+            if starszy_plik.exists():
+                filepath = starszy_plik
+
+        if not filepath.exists():
+            print(f"Nie znaleziono pliku: {filepath}")
+            continue
+
+        wyniki = np.loadtxt(filepath, ndmin=2)
+
+        if wyniki.shape[1] != 4:
+            raise ValueError(f"Oczekiwano 4 kolumn w pliku: {filepath}")
+
+        # Wybieramy wiersze odpowiadające ustalonym parametrom
+        maska = np.ones(len(wyniki), dtype=bool)
+
+        for parametr, kolumna in kolumny.items():
+            if parametr != OS_X:
+                maska &= np.isclose(
+                    wyniki[:, kolumna], p[parametr],
+                    rtol=0, atol=1e-10
+                )
+
+        wybrane = wyniki[maska]
+
+        if len(wybrane) == 0:
+            print(f"Brak wyników dla: {p}")
+            continue
+
+        # Dane na osie X i Y
+        x = wybrane[:, kolumny[OS_X]]
+        y = wybrane[:, 3]
+
+        # Sortowanie względem osi X
+        indeksy = np.argsort(x)
+        x = x[indeksy]
+        y = y[indeksy]
+
+        dane.append((p, x, y))
+        print(f"Wczytano {len(x)} punktów z: {filepath.name}")
+
+    if not dane:
+        plt.close(fig)
+        raise ValueError("Nie znaleziono wyników dla zadanych parametrów.")
+
+    # Wspólne parametry w tytule, różniące się w legendzie
+    pola = {
+        "L": "L", "J": "J", "J2": r"$J_2$", "Delta": r"$\Delta$",
+        "g": "g", "mag": "mag", "PBC": "PBC"
+    }
+
+    def opis(p, klucz):
+        wartosc = str(p[klucz]).lower() if klucz == "PBC" else p[klucz]
+        return f"{pola[klucz]} = {wartosc}"
+
+    wspolne = [
+        k for k in pola if k != OS_X
+        and all(p[k] == dane[0][0][k] for p, _, _ in dane)
+    ]
+
+    rozne = [k for k in pola if k != OS_X and k not in wspolne]
+
+    for i, (p, x, y) in enumerate(dane):
+        kolor = kolory[i % len(kolory)]
+        label = ", ".join(opis(p, k) for k in rozne) or "Wyniki"
+
+        ax.plot(
+            x, y,
+            color=kolor,
+            marker="o",
+            markersize=ROZMIAR_PUNKTOW,
+            linewidth=GRUBOSC_LINII,
+            label=label
+        )
+
+    # Poziomy odniesienia GOE i Poissona
+    if POKAZ_GOE:
+        ax.axhline(
+            R_GOE, color="black", linestyle="-",
+            linewidth=1.5, label=f"GOE: {R_GOE:.4f}"
+        )
+
+    if POKAZ_POISSON:
+        ax.axhline(
+            R_POISSON, color="black", linestyle="--",
+            linewidth=1.5, label=f"Poisson: {R_POISSON:.4f}"
+        )
+
+    # Formatowanie wykresu
+    tytul = "Średnie gap ratio"
+    if wspolne:
+        tytul += "\n" + ", ".join(opis(dane[0][0], k) for k in wspolne)
+
+    ax.set_title(tytul, fontsize=14)
+    ax.set_xlabel(pola[OS_X], fontsize=15)
+    ax.set_ylabel(r"$\langle \tilde{r} \rangle$", fontsize=15)
+    ax.tick_params(labelsize=12)
+
+    if OS_X == "L":
+        ax.set_xticks(np.unique(np.concatenate([x for _, x, _ in dane])))
+
+    if X_LIM is not None:
+        ax.set_xlim(*X_LIM)
+    if Y_LIM is not None:
+        ax.set_ylim(*Y_LIM)
+
+    ax.legend(fontsize=11)
+    ax.grid(alpha=0.25)
+    ax.set_axisbelow(True)
+    fig.tight_layout()
+
+    # ZAPIS
+    FOLDER_WYKRESY.mkdir(parents=True, exist_ok=True)
+    plot_path = FOLDER_WYKRESY / f"gap_ratio_mean_vs_{OS_X}.png"
+    fig.savefig(plot_path, dpi=300, bbox_inches="tight")
+    print(f"Zapisano wykres: {plot_path}")
+
+    plt.show()
+
+
+if __name__ == "__main__":
+    main()
