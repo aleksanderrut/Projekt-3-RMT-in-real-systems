@@ -207,6 +207,7 @@ function main()
     i = 1
 
     for L in L_values
+        println("L ",L)
         #generowanie bazy może być jedna dla jednego L
         baza_int, baza_bit, indeks_odwrotny = gen_baza_xxz(L; mag=mag)
         # # Zapis bazy do pliku
@@ -216,7 +217,9 @@ function main()
         # save_data(baza_zapis, filename)
 
         for g in g_values
+            println("g ",g)
             for J2 in J2_values
+                println("J2 ",J2)
                 H = gen_ham_xxz(L, J, Delta, J2, g, PBC, baza_int, indeks_odwrotny)
                 # filename_H = "H_$(L)_J$(J)_J2$(J2)_Delta$(Delta)_g$(g)_mag$(mag)_PBC$(PBC)"
                 # save_data(H, filename_H)
