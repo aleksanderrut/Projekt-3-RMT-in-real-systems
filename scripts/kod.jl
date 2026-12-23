@@ -178,10 +178,13 @@ end
 
 # Zapis do pliku .data
 function save_data(data, filename)
-    folder = raw"C:\Users\aleks\Desktop\PWR\Kwantowe układy wielu cząstek z elementami kwantowej fizyki statystycznej\Projekt 3 RMT in real systems\data"
+    folder = joinpath(@__DIR__, "..", "data")
+    mkpath(folder)
+
     filename *= ".data"
     filepath = joinpath(folder, filename)
     writedlm(filepath, data)
+
     println("Zapisano do pliku:")
     println(filepath)
 end
