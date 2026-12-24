@@ -13,7 +13,7 @@ HISTOGRAMY = [
      "mag": "all", "PBC": True, "bin": 0.01},
     {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
      "mag": "-1", "PBC": True, "bin": 0.01},
-         {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
+    {"L": 14, "J": 1.0, "J2": 0.0, "Delta": 0.75, "g": 1.0,
      "mag": "-1", "PBC": False, "bin": 0.01},
 ]
 
@@ -161,10 +161,7 @@ def main():
         )
 
     # Formatowanie wykresu
-    tytul = "Rozkład gap ratio"
-
-    if wspolne:
-        tytul += "\n" + ", ".join(opis(dane[0][0], k) for k in wspolne)
+    tytul = ", ".join(opis(dane[0][0], k) for k in wspolne)
 
     ax.set_title(tytul, fontsize=14)
     ax.set_xlabel(r"$\tilde{r}$", fontsize=15)

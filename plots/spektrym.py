@@ -8,10 +8,10 @@ FOLDER = FOLDER_WYKRESY.parent / "data"
 
 # PARAMETRY POSZCZEGÓLNYCH WIDM
 WIDMA = [
-    {"L": 12, "J": 1.0, "J2": 0.5, "Delta": 1.0, "g": 0.5,
+    {"L": 14, "J": 1.0, "J2": 0.5, "Delta": 0.75, "g": 0.5,
      "mag": 0, "PBC": True, "color": "darkorange"},
 
-    {"L": 12, "J": 1.0, "J2": 0.5, "Delta": 1.0, "g": 0.5,
+    {"L": 14, "J": 1.0, "J2": 0.5, "Delta": 0.75, "g": 0.5,
      "mag": "all", "PBC": True, "color": "royalblue"},
 ]
 
@@ -20,8 +20,8 @@ FIGSIZE = (9, 6)
 ROZMIAR_PUNKTOW = 20
 
 # Zakresy osi (None oznacza automatyczny zakres)
-X_LIM = (-50, 4150)
-Y_LIM = (-5, 5)
+X_LIM = (-50,16450)
+Y_LIM = (-6, 6)
 
 # Normalizacja indeksu wartości własnej
 NORMALIZACJA_N = False
@@ -97,7 +97,7 @@ if X_LIM is not None:
 if Y_LIM is not None:
     plt.ylim(Y_LIM)
 
-plt.legend(fontsize=11)
+plt.legend(fontsize=11, loc="lower right")
 plt.grid(alpha=0.3)
 plt.tight_layout()
 
